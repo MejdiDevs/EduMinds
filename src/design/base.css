@@ -1,0 +1,36 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: #0b132b; color-scheme: light; }
+html[data-theme='dark'] { color-scheme: dark; }
+html, body, #root { margin: 0; height: 100%; }
+/* an app, not a web page: it fills the screen, never scrolls as a whole, never bounces, never zooms, never selects */
+html, body { overflow: hidden; overscroll-behavior: none; touch-action: pan-x pan-y; }
+body {
+  position: fixed; inset: 0; width: 100%; background: #0b132b; color: var(--text); font: 400 var(--fs-body) / 1.45 var(--font);
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; cursor: default;
+}
+input, textarea, select, [contenteditable] { -webkit-user-select: text; user-select: text; font-size: 16px; } /* 16px: iOS does not zoom into it */
+img, svg, a { -webkit-user-drag: none; user-drag: none; }
+img { -webkit-touch-callout: none; }
+button, a, [role='button'], label, input[type='range'], summary { touch-action: manipulation; }
+h1, h2, h3, h4, p, ol, ul { margin: 0; }
+h1, h2, h3, h4 { font-family: var(--font-head); }
+h1 { font-size: var(--fs-large); font-weight: 650; line-height: 1.1; letter-spacing: -0.02em; }
+h2 { font-size: var(--fs-title); font-weight: 650; line-height: 1.18; letter-spacing: -0.01em; }
+h3 { font-size: var(--fs-head); font-weight: 600; line-height: 1.25; }
+a { color: var(--link); text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: none; box-shadow: var(--focus); border-radius: var(--r-sm); }
+::selection { background: rgb(217 119 6 / 0.3); }
+.num { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.muted { color: var(--text-3); }
+.small { font-size: var(--fs-small); }
+.eyebrow { font-size: var(--fs-small); font-weight: 600; color: var(--text-3); letter-spacing: 0.01em; }
+.stack { display: grid; gap: var(--s3); }
+.stack--lg { gap: var(--s6); }
+.row { display: flex; align-items: center; gap: var(--s3); }
+.row--between { justify-content: space-between; }
+.wrap { flex-wrap: wrap; }
+.grow { flex: 1; min-width: 0; }

@@ -1,0 +1,70 @@
+/* =====================================================================================================================
+ * Motion. Everything you touch answers (a press, a hover, a focus), everything that appears arrives and everything that
+ * leaves goes. One set of curves and durations (tokens.css); transforms and opacity only, so it stays smooth on a phone.
+ * ===================================================================================================================== */
+
+/* ---------- press feedback and state changes on everything interactive ---------- */
+:where(.btn, .icon-btn, .item, .tab, .b-resume, .b-tp, .b-row, .b-link, .avatar, .chip, .nudge__x, .b-row__x, .profile-row, .teaser, .teacherhome, .seg button, .navback, .plan, .need, .upsheet .btn, .ax-round, .ax-part) {
+  transition: transform var(--t-fast) var(--ease), background-color var(--t-base) var(--ease), box-shadow var(--t-base) var(--ease), color var(--t-base) var(--ease), opacity var(--t-base) var(--ease), border-color var(--t-base) var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+:where(.btn:not(:disabled), .b-resume, .b-tp:not(:disabled), .b-row, .profile-row, .teaser, .teacherhome, .avatar, .plan):active { transform: scale(0.97); }
+:where(.b-resume, .b-tp, .b-row, .profile-row):active { box-shadow: var(--shadow-1), 0 0 0 1px var(--line-strong); }
+:where(.icon-btn):active { transform: scale(0.9); }
+.navback:active { transform: translateX(-3px); }
+@media (hover: hover) {
+  :where(.b-resume, .b-tp:not(:disabled), .b-row:not(.b-row--soft)):hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgb(11 19 43 / 0.28), 0 0 0 1px var(--line); }
+  .btn--primary:hover:not(:disabled) { filter: brightness(1.06); }
+  .btn--secondary:hover:not(:disabled), .icon-btn:hover { background: var(--line-strong); }
+  .item:is(button, a):hover { background: var(--fill); }
+}
+:focus-visible { transition: box-shadow var(--t-fast) var(--ease); }
+
+/* ---------- screens: a gentle staggered entrance for what is on them ---------- */
+.page > * { animation: rise var(--t-slow) var(--ease) both; animation-delay: calc(min(var(--n, 0), 8) * 45ms); }
+.page > :nth-child(1) { --n: 0; } .page > :nth-child(2) { --n: 1; } .page > :nth-child(3) { --n: 2; } .page > :nth-child(4) { --n: 3; }
+.page > :nth-child(5) { --n: 4; } .page > :nth-child(6) { --n: 5; } .page > :nth-child(7) { --n: 6; } .page > :nth-child(n+8) { --n: 7; }
+.page > .navbar { animation: none; }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+.b-list > *, .b-rail > *, .group > *, .timeline > *, .b-parts > *, .b-steps > * { animation: rise var(--t-slow) var(--ease) both; animation-delay: calc(80ms + var(--k, 0) * 40ms); }
+.b-list > :nth-child(1), .b-rail > :nth-child(1), .group > :nth-child(1), .timeline > :nth-child(1), .b-parts > :nth-child(1), .b-steps > :nth-child(1) { --k: 0; }
+.b-list > :nth-child(2), .b-rail > :nth-child(2), .group > :nth-child(2), .timeline > :nth-child(2), .b-parts > :nth-child(2), .b-steps > :nth-child(2) { --k: 1; }
+.b-list > :nth-child(3), .b-rail > :nth-child(3), .group > :nth-child(3), .timeline > :nth-child(3), .b-parts > :nth-child(3), .b-steps > :nth-child(3) { --k: 2; }
+.b-list > :nth-child(4), .b-rail > :nth-child(4), .group > :nth-child(4), .timeline > :nth-child(4), .b-parts > :nth-child(4), .b-steps > :nth-child(4) { --k: 3; }
+.b-list > :nth-child(n+5), .b-rail > :nth-child(n+5), .group > :nth-child(n+5), .timeline > :nth-child(n+5), .b-parts > :nth-child(n+5), .b-steps > :nth-child(n+5) { --k: 4; }
+
+/* ---------- progress: bars fill in, rings draw, steps tick ---------- */
+.progress > i, .b-tp__bar > i { transform-origin: left center; animation: fill var(--t-slow) 0.2s var(--ease) both; transition: width var(--t-slow) var(--ease); }
+@keyframes fill { from { transform: scaleX(0); } }
+.tstep__n { transition: background-color var(--t-slow) var(--ease), box-shadow var(--t-slow) var(--ease), transform var(--t-slow) var(--ease-spring); }
+.tstep.is-done .tstep__n { animation: pop var(--t-slow) var(--ease-spring); }
+@keyframes pop { 0% { transform: scale(0.7); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+
+/* ---------- controls that slide: the segmented control's thumb, the switch ---------- */
+.seg { position: relative; }
+.seg::before { content: ''; position: absolute; top: 2px; bottom: 2px; left: 2px; width: calc((100% - 4px - (var(--n, 2) - 1) * 2px) / var(--n, 2)); border-radius: 8px; background: var(--surface); box-shadow: 0 1px 3px rgb(11 19 43 / 0.2); transform: translateX(calc(var(--i, 0) * (100% + 2px))); transition: transform var(--t-slow) var(--ease-spring); }
+:root[data-theme='dark'] .seg::before { background: var(--steel-600); }
+.seg button { position: relative; z-index: 1; }
+.seg button[aria-pressed='true'] { background: transparent !important; box-shadow: none !important; }
+.switch span::after { transition: transform var(--t-base) var(--ease-spring), width var(--t-fast) var(--ease); }
+.switch input:active + span::after { width: 31px; }
+.switch input:checked:active + span::after { transform: translateX(16px); }
+
+/* ---------- sheets, the update bar and the toast leave as smoothly as they arrive ---------- */
+.sheet-wrap { animation: none; transition: opacity var(--t-base) var(--ease), background-color var(--t-base) var(--ease); }
+.sheet-wrap[data-state='closed'] { opacity: 0; pointer-events: none; }
+.sheet-wrap .upsheet { animation: none; transition: transform var(--t-slow) var(--ease-spring); }
+.sheet-wrap[data-state='closed'] .upsheet { transform: translateY(100%); transition-timing-function: var(--ease-io); }
+
+/* ---------- small things ---------- */
+.chip, .plantag { animation: none; }
+.spinner { animation-timing-function: linear; }
+.empty { animation: rise var(--t-slow) var(--ease) both; }
+.nudge, .b-row { transform-origin: center; }
+img.brand-logo, .brand-appicon { transition: opacity var(--t-base) var(--ease); }
+.avatar:active { transform: scale(0.92); }
+
+@media (prefers-reduced-motion: reduce) {
+  .page > *, .b-list > *, .b-rail > *, .group > *, .timeline > *, .b-parts > *, .b-steps > * { animation: none; }
+  .b-hero__mark, .splash__glow, .splash__swoosh { animation: none; }
+}
